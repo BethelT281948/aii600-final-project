@@ -1,0 +1,56 @@
+---
+title: "How much power to buy for tomorrow's peak"
+subtitle: "A day-ahead purchase rule for PJM's peak hour"
+author: "David Cowart (CowartDL) and Bethel Teshome (BethelT281948)"
+institute: "AII 600, George Mason University, December 2026"
+format:
+  revealjs:
+    embed-resources: true
+    self-contained-math: true
+    slide-number: true
+    width: 1280
+    height: 720
+---
+
+## Action {.smaller}
+
+**Buy the model's 0.55 quantile of tomorrow's peak in the day-ahead market, typically 0.7 GW above PJM's own forecast.**
+
+- A MWh bought short costs **\$7.75** more in real time. A MWh bought long loses **\$6.34**. Both are from PJM's prices at the peak hour, 2016–2023.
+- The loss $c_u (Q - B)^+ + c_o (B - Q)^+$ is smallest at the quantile $\tau = c_u / (c_u + c_o) = 7.75 / 14.09 = 0.55$: come up short on 45% of days.
+- The quantile comes from a regression on what a buyer knows the morning before: PJM's forecast, weekend, holiday, early summer, and PJM's miss two days before.
+
+::: notes
+A utility has to buy tomorrow's peak-hour power today. Buy too little and you pay the real-time premium; buy too much and you resell at a loss. Measured from PJM's own prices, the two mistakes cost about the same, $7.75 and $6.34 a MWh, so the best purchase is the 55th percentile of tomorrow's peak: a little above the middle. Our model gives that percentile from what is known the morning before.
+:::
+
+## Reason {.smaller}
+
+![](fig/slide_reason.png){width="78%" fig-align="center"}
+
+On 665 days the model never saw, January 2025 to October 2026, it cost **\$13,985 a day** against **\$15,203** for buying PJM's forecast. It was short on 47.7% of days, against a 45% target; PJM's forecast was short on 59.4%.
+
+::: notes
+We held out the last 22 months and scored each rule once, in dollars on the peak hour. Buying PJM's forecast cost $15,203 a day. Scaling PJM's forecast by a fixed margin helps. The model does best, $13,985: $1,218 a day, 8%, about $810,000 over the period. It aims to be short 45% of the time and was short 47.7%, so it is calibrated.
+:::
+
+## Risk {.smaller}
+
+![](fig/slide_risk.png){width="78%" fig-align="center"}
+
+**On about 1 hot day in 10** (PJM forecast above 130 GW) the peak beats the purchase by more than 4 GW. On those days real time cost **\$32–48 per MWh** more than day-ahead: roughly **\$130,000–190,000** extra for that one hour.
+
+::: notes
+The risk is a large shortfall on a hot day. A Pareto tail fitted above the 80th percentile gives the chance that the peak beats our purchase by more than 4 GW: under 5% on an average day, about 10% when PJM forecasts above 130 GW. It happened on 12% of those days, so the model is slightly optimistic on the hottest days. A 4 GW shortfall at a $32 to $48 premium is $130,000 to $190,000 for that one hour.
+:::
+
+## Value {.smaller}
+
+![](fig/slide_value.png){width="72%" fig-align="center"}
+
+- A perfect forecast would save the whole **\$15,203 a day** that buying PJM's forecast loses. The model recovers **\$1,218** of it, earned on the days PJM misses.
+- The biggest lever is the shortfall cost: if a MWh short cost 2× a MWh long, the same rule would save **\$4,168 a day**; at 10×, **\$58,949**. A perfect temperature forecast would add at most about 2%.
+
+::: notes
+On the quarter of days PJM is closest, our margin costs $1,846 a day. On the other three quarters it pays, up to $3,048 a day when PJM misses most. A perfect forecast is worth $15,203 a day; we capture 8%. What would change the answer most is the cost of being short: it grows with the size of the miss, and pricing that properly is where the next dollars are.
+:::
